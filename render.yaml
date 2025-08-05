@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: mindspace-therapy-chatbot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn src.main:app -c gunicorn.conf.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.0
+      - key: GROQ_API_KEY2
+        fromDatabase: false
+        generateValue: false
